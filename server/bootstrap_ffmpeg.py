@@ -7,16 +7,27 @@ container is started with.
 """
 
 import os
+import platform
 import ssl
 import sys
 import tarfile
 import urllib.request
 
 BIN = "/data/bin"
-SOURCES = [
-    "https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-arm64-static.tar.xz",
-    "http://johnvansickle.com/ffmpeg/releases/ffmpeg-release-arm64-static.tar.xz",
-]
+
+# The static build is per architecture; this runs on arm64 NAS boxes (most
+# consumer NAS) and on x86 servers alike.
+MACHINE = platform.machine().lower()
+if MACHINE in ("aarch64", "arm64"):
+    FLAVOUR = "arm64"
+elif MACHINE in ("x86_64", "amd64"):
+    FLAVOUR = "amd64"
+else:
+    print("unsupported architecture:", MACHINE, flush=True)
+    sys.exit(1)
+
+BASE = f"https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-{FLAVOUR}-static.tar.xz"
+SOURCES = [BASE, BASE.replace("https://", "http://", 1)]
 
 
 def download(url):
