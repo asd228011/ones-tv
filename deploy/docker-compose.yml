@@ -1,0 +1,20 @@
+services:
+  tv-server:
+    image: docker.1ms.run/library/python:3.12-slim
+    container_name: ones-tv-server
+    restart: unless-stopped
+    ports:
+      - "8096:8096"   # device protocol
+      - "8097:8097"   # admin page
+    environment:
+      - TZ=Asia/Shanghai
+      # Needed only on the first start, to fetch a static ffmpeg.
+      # Leave empty when the NAS reaches the internet directly.
+      - HTTP_PROXY=${HTTP_PROXY:-}
+      - HTTPS_PROXY=${HTTPS_PROXY:-}
+      - http_proxy=${HTTP_PROXY:-}
+      - https_proxy=${HTTPS_PROXY:-}
+    volumes:
+      - ./app:/app
+      - ./data:/data
+    command: ["sh", "/app/proto_start.sh"]

@@ -1,0 +1,47 @@
+﻿CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_CXX_EXCEPTIONS=n
+
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x8000
+
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_QUAD=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+
+# The board's only reachable console: the ROM USB-CDC driver on the native USB
+# port. There is no UART bridge on this unit.
+CONFIG_ESP_CONSOLE_USB_CDC=y
+# CONFIG_ESP_CONSOLE_UART_DEFAULT is not set
+CONFIG_ESP_CONSOLE_UART_NUM=0
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LWIP_MAX_SOCKETS=8
+
+# Site credentials for this home network. Local file only, never publish it.
+CONFIG_ONES_WIFI_SSID=""
+CONFIG_ONES_WIFI_PASSWORD=""
+CONFIG_ONES_SERVER_HOST="192.168.1.10"
+CONFIG_ONES_SERVER_PORT=8096
+
+
+# The TV stream shares one socket between audio and video; a small window makes
+# every render pass look like a network stall. 32 KB is roughly a second of the
+# 320x180 indexed video plus its audio.
+CONFIG_LWIP_TCP_WND_DEFAULT=32768
+CONFIG_LWIP_TCP_RECVMBOX_SIZE=64
+
+
+# Only watch real tasks: a busy CPU (single core) starves the idle task and
+# the default check reports it as a hang, which hid the real cause.
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=n

@@ -1,0 +1,44 @@
+﻿menu "OneS TV"
+
+    config ONES_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+        help
+            Fallback network used when NVS has no saved credentials. The setup
+            page (menu: WIFI SETUP) is the normal way to change networks.
+
+    config ONES_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+
+    config ONES_SERVER_HOST
+        string "Server address (LAN IP of the machine running the TV server)"
+        default "192.168.1.10"
+
+    config ONES_WX_CITY
+        string "City label shown with the weather"
+        default "taiyuan"
+
+    config ONES_WX_LAT
+        string "Weather latitude"
+        default "37.87"
+
+    config ONES_WX_LON
+        string "Weather longitude"
+        default "112.55"
+
+    config ONES_DEBUG_HUD
+        bool "Draw the fps/timing overlay on the picture"
+        default n
+        help
+            Diagnostic only. The overlay sits on top of the video, so leaving it
+            on makes that line flicker as frames are painted over it.
+
+    config ONES_SERVER_PORT
+        int "Server device port"
+        default 8096
+        help
+            8096 is the standalone prototype server; 8098 (Xingzhi Cube) and
+            8097 (AI Passport) belong to the self-hosted server.
+
+endmenu

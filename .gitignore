@@ -1,0 +1,20 @@
+# build output
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/tmp/
+firmware/*.log
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local runtime data (ffmpeg bundle, logs, saved channels)
+deploy/ones-tv-server/data/
