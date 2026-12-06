@@ -41,6 +41,12 @@ WRAP
 chmod +x "$BIN/ffmpeg"
 [ -f "$DATA/ffmpeg_enabled" ] || : > "$DATA/ffmpeg_enabled"
 
+# First run on a fresh machine: give the server a channel table to read.
+if [ ! -f "\/channels.txt" ] && [ -f /app/channels.example.txt ]; then
+    cp /app/channels.example.txt "\/channels.txt"
+    echo "seeded /data/channels.txt from the example" >&2
+fi
+
 # Keep the log bounded: one rollover is enough to inspect the previous run.
 if [ -f "$DATA/proto.log" ]; then
     size=$(wc -c < "$DATA/proto.log" 2>/dev/null || echo 0)

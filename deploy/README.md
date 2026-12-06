@@ -6,6 +6,7 @@
 
 ```bash
 # 1. 把这个文件夹整个拷到 NAS 上（例如 /vol1/ones-tv-server）
+#    频道表缺失时会自动用 channels.example.txt 生成 data/channels.txt
 # 2. 进入目录
 cd /vol1/ones-tv-server
 
